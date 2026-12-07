@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kora &amp; Kin – Handmade Jewelry</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--bg:#eceee8;--surface:#f7f8f4;--ink:#1d2a29;--muted:#5d6b69;--line:#cfd5cc;--brass:#9a7425;--plum:#5b3a5e;--tile:#dfe3da;
+--serif:"Instrument Serif",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141c1b;--surface:#1c2726;--ink:#e9ece6;--muted:#9fb0ac;--line:#33423f;--brass:#d4aa5a;--plum:#c79bcb;--tile:#243230;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141c1b;--surface:#1c2726;--ink:#e9ece6;--muted:#9fb0ac;--line:#33423f;--brass:#d4aa5a;--plum:#c79bcb;--tile:#243230;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px)}
+.logo{font:400 28px/1 var(--serif);text-decoration:none}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;color:var(--muted);font-size:15px}
+nav a:hover{color:var(--ink)}
+.cartbtn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:9px 18px;font-weight:500}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:clamp(32px,7vw,88px) clamp(16px,4vw,48px);max-width:1200px;margin:auto}
+.hero h1{font:400 clamp(44px,7vw,92px)/.98 var(--serif);margin:0 0 20px;letter-spacing:-.01em}
+.hero p{max-width:46ch;color:var(--muted);font-size:18px;margin:0 0 28px}
+.btn{display:inline-block;background:var(--brass);color:#fff;border:0;border-radius:4px;padding:13px 26px;font-weight:700;text-decoration:none}
+:root[data-theme="dark"] .btn,:root:not([data-theme="light"]) .btn{color:#1d1a10}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .btn{color:#fff}}
+.hero-art{background:var(--plum);border-radius:200px 200px 8px 8px;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
+.hero-art svg{width:78%}
+.wrap{max-width:1200px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+.shop-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin:24px 0}
+h2{font:400 clamp(32px,4vw,48px)/1.05 var(--serif);margin:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 16px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px;padding-bottom:64px}
+.card .img{background:var(--tile);aspect-ratio:1;display:grid;place-items:center;border-radius:6px}
+.card .img svg{width:62%}
+.card h3{font:400 24px/1.1 var(--serif);margin:14px 0 2px}
+.card .meta{color:var(--muted);font-size:14px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:700}
+.add{background:transparent;border:1px solid var(--ink);border-radius:4px;padding:7px 14px;font-weight:500}
+.add:hover{background:var(--ink);color:var(--bg)}
+.story{background:var(--surface);border-block:1px solid var(--line);padding:64px 0}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.story p{color:var(--muted);margin:0 0 14px;max-width:60ch}
+footer{padding:36px 0;color:var(--muted);font-size:14px;text-align:center}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none}
+.scrim.on{display:block}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);z-index:50;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 20px) 22px calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(100%);transition:transform .25s}
+aside.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dh h2{font-size:30px}
+.x{background:none;border:0;font-size:26px;line-height:1}
+.items{flex:1;overflow:auto}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .t{background:var(--tile);border-radius:4px;display:grid;place-items:center;aspect-ratio:1}
+.line .t svg{width:70%}
+.qty{display:flex;align-items:center;gap:8px;margin-top:4px}
+.qty button{width:26px;height:26px;border:1px solid var(--line);background:none;border-radius:50%}
+.sum{border-top:1px solid var(--line);padding-top:14px}
+.sum div{display:flex;justify-content:space-between;margin-bottom:6px;color:var(--muted)}
+.sum .total{color:var(--ink);font-weight:700;font-size:18px}
+.sum .btn{width:100%;margin-top:10px;text-align:center}
+label{display:block;font-size:14px;margin:12px 0 4px}
+input{width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+.note{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);padding:24px 0}
+@media (max-width:760px){.hero,.story .wrap{grid-template-columns:1fr}.hero-art{max-width:340px}nav a{display:none}}
+@media (prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">Kora &amp; Kin</a>
+  <nav><a href="#shop">Shop</a><a href="#story">Our story</a><button class="cartbtn" id="open">Cart (<span id="count">0</span>)</button></nav>
+</header>
+
+<section class="hero" id="top">
+  <div>
+    <h1>Jewelry made slowly, by hand.</h1>
+    <p>Each ring, necklace and pair of earrings is shaped, soldered and polished in our small studio. No two are exactly alike.</p>
+    <a class="btn" href="#shop">Shop the collection</a>
+  </div>
+  <div class="hero-art" aria-hidden="true" id="heroArt"></div>
+</section>
+
+<main class="wrap" id="shop">
+  <div class="shop-head">
+    <h2>The collection</h2>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <h2>Made in small batches</h2>
+    <div>
+      <p>We work with recycled brass, sterling silver and ethically sourced stones. Every piece is finished by hand, so small variations are part of the design.</p>
+      <p>Orders ship in 3–5 working days in recycled packaging. Free shipping on orders over ₹2,000. Returns accepted within 14 days.</p>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Kora &amp; Kin. Handmade jewelry.</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside id="drawer" aria-label="Shopping cart" aria-hidden="true"></aside>
+
+<script>
+const PRODUCTS=[
+ {id:1,name:"Moonrise ring",cat:"Rings",mat:"Sterling silver, moonstone",price:2400,type:"ring",c:"#c9ced6"},
+ {id:2,name:"Twig band",cat:"Rings",mat:"Recycled brass",price:1200,type:"band",c:"#b8893a"},
+ {id:3,name:"Dewdrop earrings",cat:"Earrings",mat:"Sterling silver, glass bead",price:1800,type:"drop",c:"#8fb3b0"},
+ {id:4,name:"Hammered hoops",cat:"Earrings",mat:"Recycled brass",price:1500,type:"hoop",c:"#b8893a"},
+ {id:5,name:"Tidepool pendant",cat:"Necklaces",mat:"Silver chain, sea glass",price:2900,type:"neck",c:"#7fa7a3"},
+ {id:6,name:"Lantern necklace",cat:"Necklaces",mat:"Brass chain, garnet",price:3200,type:"neck",c:"#a8445a"},
+ {id:7,name:"Woven cuff",cat:"Bracelets",mat:"Braided brass wire",price:2100,type:"cuff",c:"#b8893a"},
+ {id:8,name:"Pebble bracelet",cat:"Bracelets",mat:"Sterling silver, river pearls",price:2600,type:"cuff",c:"#c9ced6"}
+];
+const CATS=["All","Rings","Earrings","Necklaces","Bracelets"];
+const money=n=>"₹"+n.toLocaleString("en-IN");
+const $=id=>document.getElementById(id);
+
+function art(type,c){
+ const s='fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round"';
+ const g={
+  ring:'<circle cx="50" cy="60" r="26" '+s+'/><circle cx="50" cy="30" r="9" fill="#eee" stroke="'+c+'" stroke-width="3"/>',
+  band:'<ellipse cx="50" cy="52" rx="30" ry="26" '+s+'/><path d="M26 44q24 10 48 0" '+s+' stroke-width="3"/>',
+  drop:'<path d="M32 14v18M68 14v18" '+s+' stroke-width="3"/><path d="M32 32q-12 22 0 30q12-8 0-30zM68 32q-12 22 0 30q12-8 0-30z" fill="'+c+'"/>',
+  hoop:'<circle cx="32" cy="50" r="20" '+s+'/><circle cx="68" cy="50" r="20" '+s+'/>',
+  neck:'<path d="M14 18q36 70 72 0" '+s+' stroke-width="3"/><path d="M50 62l-10 12 10 14 10-14z" fill="'+c+'"/>',
+  cuff:'<path d="M22 70q-6-36 28-40q34 4 28 40" '+s+' stroke-width="9"/><path d="M30 52q20-8 40 0" '+s+' stroke-width="2"/>'
+ };
+ return '<svg viewBox="0 0 100 100" role="img" aria-hidden="true">'+g[type]+'</svg>';
+}
+
+let cart={},filter="All";
+try{const s=localStorage.getItem("kk-cart");if(s)cart=JSON.parse(s)||{}}catch(e){}
+const save=()=>{try{localStorage.setItem("kk-cart",JSON.stringify(cart))}catch(e){}};
+
+$("heroArt").innerHTML=art("neck","#e6c98a");
+
+function renderFilters(){
+ $("filters").innerHTML=CATS.map(c=>'<button class="chip" aria-pressed="'+(c===filter)+'" data-cat="'+c+'">'+c+'</button>').join("");
+}
+function renderGrid(){
+ const list=PRODUCTS.filter(p=>filter==="All"||p.cat===filter);
+ $("grid").innerHTML=list.map(p=>'<article class="card"><div class="img">'+art(p.type,p.c)+'</div><h3>'+p.name+'</h3><p class="meta">'+p.mat+'</p><div class="row"><span class="price">'+money(p.price)+'</span><button class="add" data-add="'+p.id+'">Add to cart</button></div></article>').join("");
+}
+const entries=()=>Object.keys(cart).map(id=>({p:PRODUCTS.find(x=>x.id==id),q:cart[id]})).filter(e=>e.p&&e.q>0);
+const sub=()=>entries().reduce((a,e)=>a+e.p.price*e.q,0);
+const shipFor=s=>s===0||s>=2000?0:99;
+
+function open(){ $("drawer").classList.add("on");$("scrim").classList.add("on");$("drawer").setAttribute("aria-hidden","false") }
+function close(){ $("drawer").classList.remove("on");$("scrim").classList.remove("on");$("drawer").setAttribute("aria-hidden","true") }
+
+function renderCart(view){
+ const es=entries(),s=sub(),sh=shipFor(s);
+ $("count").textContent=es.reduce((a,e)=>a+e.q,0);
+ const head='<div class="dh"><h2>'+(view==="checkout"?"Checkout":view==="done"?"Order placed":"Your cart")+'</h2><button class="x" data-close aria-label="Close cart">×</button></div>';
+ if(view==="done"){
+  $("drawer").innerHTML=head+'<div class="items"><p>Thank you! Your order is confirmed and a receipt is on its way to your email.</p><p class="note">This is a demo store, so no payment was taken.</p></div><button class="btn" data-close>Continue shopping</button>';return;
+ }
+ if(view==="checkout"){
+  $("drawer").innerHTML=head+'<form id="co" style="flex:1;overflow:auto"><label for="n">Full name</label><input id="n" required autocomplete="name"><label for="e">Email</label><input id="e" type="email" required autocomplete="email"><label for="a">Shipping address</label><input id="a" required autocomplete="street-address"><label for="pc">PIN code</label><input id="pc" required inputmode="numeric" pattern="[0-9]{6}" title="Enter a 6-digit PIN code"><p class="note">Demo checkout: no real payment is collected.</p><div class="sum"><div><span>Subtotal</span><span>'+money(s)+'</span></div><div><span>Shipping</span><span>'+(sh?money(sh):"Free")+'</span></div><div class="total"><span>Total</span><span>'+money(s+sh)+'</span></div><button class="btn" type="submit">Place order</button></div></form>';
+  $("co").onsubmit=ev=>{ev.preventDefault();cart={};save();renderCart("done")};return;
+ }
+ const list=es.length?es.map(e=>'<div class="line"><div class="t">'+art(e.p.type,e.p.c)+'</div><div><strong>'+e.p.name+'</strong><div class="qty"><button data-dec="'+e.p.id+'" aria-label="Decrease quantity">−</button><span>'+e.q+'</span><button data-inc="'+e.p.id+'" aria-label="Increase quantity">+</button></div></div><span class="price">'+money(e.p.price*e.q)+'</span></div>').join(""):'<p class="empty">Your cart is empty. Add a piece from the collection.</p>';
+ $("drawer").innerHTML=head+'<div class="items">'+list+'</div>'+(es.length?'<div class="sum"><div><span>Subtotal</span><span>'+money(s)+'</span></div><div><span>Shipping</span><span>'+(sh?money(sh):"Free")+'</span></div><div class="total"><span>Total</span><span>'+money(s+sh)+'</span></div><button class="btn" data-checkout>Go to checkout</button></div>':'');
+}
+
+document.addEventListener("click",ev=>{
+ const t=ev.target.closest("button,.scrim");if(!t)return;
+ const d=t.dataset||{};
+ if(d.cat){filter=d.cat;renderFilters();renderGrid()}
+ else if(d.add){cart[d.add]=(cart[d.add]||0)+1;save();renderCart();open()}
+ else if(d.inc){cart[d.inc]++;save();renderCart()}
+ else if(d.dec){cart[d.dec]=Math.max(0,cart[d.dec]-1);save();renderCart()}
+ else if("checkout" in d){renderCart("checkout")}
+ else if("close" in d||t.id==="scrim"){close()}
+ else if(t.id==="open"){renderCart();open()}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+renderFilters();renderGrid();renderCart();
+</script>
+</body>
+</html>
